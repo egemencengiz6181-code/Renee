@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next';
+import { SITE } from '@/config/site';
 
 export default function robots(): MetadataRoute.Robots {
-  const origin = 'https://www.bahcelievlersevinc.com';
+  const origin = SITE.url;
   return {
     rules: [
       {
@@ -10,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: [
           '/admin/',
           '/api/',
+          '/tr/form',
           '/wp-admin/',
           '/wp-login/',
           '/wp-includes/',

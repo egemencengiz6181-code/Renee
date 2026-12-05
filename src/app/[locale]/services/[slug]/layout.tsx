@@ -1,25 +1,7 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
-
-// Valid service slugs that match messages keys
-const validSlugs = [
-  '9-sinif',
-  '10-sinif',
-  '11-sinif',
-  '12-sinif',
-  'mezun',
-  '12-sinif-vip',
-  'mezun-vip',
-  'acik-lise',
-  'deneme-kulubu',
-  'ozel-ders',
-] as const;
-
-type ServiceSlug = (typeof validSlugs)[number];
-
-function isValidSlug(slug: string): slug is ServiceSlug {
-  return validSlugs.includes(slug as ServiceSlug);
-}
+import { isServiceSlug } from '@/config/site';
+import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -27,41 +9,15 @@ export async function generateMetadata({
   params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
   const { locale, slug } = await params;
-  const origin = 'https://www.bahcelievlersevinc.com';
-  const path = `${origin}/${locale}/services/${slug}`;
-
-  if (!isValidSlug(slug)) {
-    return {
-      alternates: { canonical: path },
-    };
-  }
+  if (!isServiceSlug(slug)) return {};
 
   const t = await getTranslations({ locale, namespace: `Services.items.${slug}` });
-
-  const title = t('meta_title');
-  const description = t('meta_description');
-
-  return {
-    title,
-    description,
-    alternates: {
-      canonical: path,
-      languages: {
-        tr: `${origin}/tr/services/${slug}`,
-        en: `${origin}/en/services/${slug}`,
-      },
-    },
-    openGraph: {
-      title,
-      description,
-      url: path,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title,
-      description,
-    },
-  };
+  return buildMetadata({
+    title: t('meta_title'),
+    description: t('meta_description'),
+    path: `/services/${slug}`,
+    locale,
+  });
 }
 
 export default function ServiceSlugLayout({ children }: { children: React.ReactNode }) {

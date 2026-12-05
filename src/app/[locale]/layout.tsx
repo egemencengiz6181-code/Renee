@@ -6,12 +6,13 @@ import MobileStickyButton from '@/components/shared/MobileStickyButton';
 import Providers from './providers';
 import {locales} from '@/config/locales';
 import { Inter } from 'next/font/google';
+import JsonLd from '@/components/shared/JsonLd';
+import { buildMetadata, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 import '../globals.css';
 
 const inter = Inter({
-  subsets: ['latin'],
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
   variable: '--font-inter',
   preload: true,
   fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
@@ -28,66 +29,30 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-
-  const origin = 'https://www.bahcelievlersevinc.com';
-
-  return {
+  const base = buildMetadata({
     title: t('title'),
     description: t('description'),
+    locale,
     keywords: [
-      'Bahçelievler dershane',
-      'Bahçelievler Sevinç',
-      'YKS hazırlık',
-      'LGS hazırlık',
-      'ortaokul dershane',
-      'lise dershane',
-      'İstanbul dershane',
-      'özel ders',
-      'üniversite hazırlık',
-      'Şirinevler dershane',
-      'Siyavuşpaşa dershane',
-      'etüt merkezi',
+      'bahçelievler dershane',
+      'bahçelievler yks kursu',
+      'bahçelievler lgs kursu',
+      'bahçelievler sevinç dershanesi',
+      'sevinç kurs bahçelievler',
+      'bahçelievler özel öğretim kursu',
+      'bahçelievler vip dershane',
+      'bahçelievler özel ders',
+      'şirinevler dershane',
+      'yenibosna dershane',
+      'siyavuşpaşa dershane',
+      'kocasinan dershane',
+      'yks hazırlık',
+      'lgs hazırlık',
+      'mezun yks programı',
     ],
-    category: 'education',
-    alternates: {
-      canonical: `${origin}/${locale}`,
-    },
-    openGraph: {
-      type: 'website',
-      locale: 'tr_TR',
-      siteName: 'Bahçelievler Sevinç Dershanesi',
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      images: [
-        {
-          url: `${origin}/logos/Sevinc-Kurs-Logo.png`,
-          width: 1200,
-          height: 630,
-          alt: 'Bahçelievler Sevinç Dershanesi',
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: t('title'),
-      description: t('description'),
-    },
-    robots: {
-      index: true,
-      follow: true,
-      googleBot: {
-        index: true,
-        follow: true,
-        'max-image-preview': 'large',
-        'max-snippet': -1,
-      },
-    },
-    icons: {
-      icon: '/logos/Sevinc-Kurs-Logo.png',
-      apple: '/logos/Sevinc-Kurs-Logo.png',
-    },
-  };
+  });
+  // Alt sayfalar başlık şablonunu buradan miras alır.
+  return { ...base, title: { default: t('title'), template: '%s | Bahçelievler Sevinç Dershanesi' } };
 }
 
 export default async function LocaleLayout({
@@ -100,41 +65,16 @@ export default async function LocaleLayout({
   const {locale} = await params;
   const messages = await getMessages();
 
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'EducationalOrganization',
-    name: 'Bahçelievler Sevinç Dershanesi',
-    url: 'https://www.bahcelievlersevinc.com',
-    logo: 'https://www.bahcelievlersevinc.com/logos/Sevinc-Kurs-Logo.png',
-    description: 'Bahçelievler Sevinç Dershanesi — Ortaokul, lise ve YKS hazırlık ders programları.',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: 'Bahçelievler',
-      addressRegion: 'İstanbul',
-      addressCountry: 'TR',
-    },
-    areaServed: {
-      '@type': 'City',
-      name: 'İstanbul',
-    },
-  };
-
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-        <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" crossOrigin="anonymous" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <JsonLd data={organizationJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
       </head>
-      <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans" suppressHydrationWarning>
+      <body className="bg-background text-foreground antialiased selection:bg-primary/30 min-h-screen relative font-sans pb-[calc(84px+env(safe-area-inset-bottom))] lg:pb-0" suppressHydrationWarning>
         <Providers locale={locale} messages={messages ?? {}}>
             <Navbar />
-            <main className="relative z-10 pb-20 md:pb-0">
+            <main id="icerik" className="relative z-10">
               {children}
             </main>
             <Footer />

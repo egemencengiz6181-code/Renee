@@ -1,5 +1,23 @@
 import { getTranslations } from 'next-intl/server';
+import { SERVICE_SLUGS, type ServiceSlug } from '@/config/site';
+import JsonLd from '@/components/shared/JsonLd';
+import { breadcrumbJsonLd, pageUrl, ORG_ID } from '@/lib/seo';
 import ServicesPageClient from './ServicesPageClient';
+
+const ICONS: Record<ServiceSlug, string> = {
+  '6-sinif': 'BookOpen',
+  '7-sinif': 'BookOpen',
+  '8-sinif': 'Trophy',
+  '9-sinif': 'BookOpen',
+  '10-sinif': 'BookOpen',
+  '11-sinif': 'GraduationCap',
+  '12-sinif': 'Trophy',
+  mezun: 'GraduationCap',
+  '8-sinif-vip': 'Star',
+  '12-sinif-vip': 'Star',
+  'deneme-kulubu': 'FileText',
+  'ozel-ders': 'Users',
+};
 
 export default async function ServicesPage({
   params,
@@ -9,28 +27,50 @@ export default async function ServicesPage({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Services' });
 
-  const cards = [
-    { slug: '9-sinif',        icon: 'BookOpen',      span: 'md:col-span-1', title: t('items.9-sinif.title'),        description: t('items.9-sinif.description') },
-    { slug: '10-sinif',       icon: 'BookOpen',      span: 'md:col-span-1', title: t('items.10-sinif.title'),       description: t('items.10-sinif.description') },
-    { slug: '11-sinif',       icon: 'GraduationCap', span: 'md:col-span-1', title: t('items.11-sinif.title'),       description: t('items.11-sinif.description') },
-    { slug: '12-sinif',       icon: 'Trophy',        span: 'md:col-span-1', title: t('items.12-sinif.title'),       description: t('items.12-sinif.description') },
-    { slug: 'mezun',          icon: 'GraduationCap', span: 'md:col-span-1', title: t('items.mezun.title'),          description: t('items.mezun.description') },
-    { slug: '12-sinif-vip',   icon: 'Star',          span: 'md:col-span-1', title: t('items.12-sinif-vip.title'),   description: t('items.12-sinif-vip.description') },
-    { slug: 'mezun-vip',      icon: 'Award',         span: 'md:col-span-1', title: t('items.mezun-vip.title'),      description: t('items.mezun-vip.description') },
-    { slug: 'acik-lise',      icon: 'BookOpen',      span: 'md:col-span-1', title: t('items.acik-lise.title'),      description: t('items.acik-lise.description') },
-    { slug: 'ozel-ders',      icon: 'Users',         span: 'md:col-span-1', title: t('items.ozel-ders.title'),      description: t('items.ozel-ders.description') },
-    { slug: 'deneme-kulubu',  icon: 'FileText',      span: 'md:col-span-1', title: t('items.deneme-kulubu.title'),  description: t('items.deneme-kulubu.description') },
-  ];
+  const cards = SERVICE_SLUGS.map((slug) => ({
+    slug,
+    icon: ICONS[slug],
+    title: t(`items.${slug}.title`),
+    description: t(`items.${slug}.description`),
+  }));
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Bahçelievler Sevinç Dershanesi Programları',
+    itemListElement: cards.map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Course',
+        name: `${c.title} — Bahçelievler Sevinç Dershanesi`,
+        description: c.description,
+        url: pageUrl(`/services/${c.slug}`),
+        provider: { '@id': ORG_ID },
+      },
+    })),
+  };
 
   return (
-    <ServicesPageClient
-      pageTitle={t('title')}
-      pageSubtitle={t('subtitle')}
-      sectionLise={t('sections.lise')}
-      sectionMezun={t('sections.mezun')}
-      sectionVip={t('sections.vip')}
-      sectionDestek={t('sections.destek')}
-      cards={cards}
-    />
+    <>
+      <JsonLd data={itemList} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Ana Sayfa', path: '' },
+          { name: t('title'), path: '/services' },
+        ])}
+      />
+      <ServicesPageClient
+        pageTitle={t('title')}
+        pageSubtitle={t('subtitle')}
+        sections={[
+          { title: t('sections.ortaokul'), slugs: ['6-sinif', '7-sinif', '8-sinif'] },
+          { title: t('sections.lise'), slugs: ['9-sinif', '10-sinif', '11-sinif', '12-sinif', 'mezun'] },
+          { title: t('sections.vip'), slugs: ['8-sinif-vip', '12-sinif-vip'] },
+          { title: t('sections.destek'), slugs: ['deneme-kulubu', 'ozel-ders'] },
+        ]}
+        cards={cards}
+      />
+    </>
   );
 }

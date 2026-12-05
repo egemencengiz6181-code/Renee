@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Phone, MessageCircle } from "lucide-react";
+import { SITE } from "@/config/site";
 
 interface ContactPopupProps {
   children: React.ReactNode;
@@ -26,9 +27,9 @@ export default function ContactPopup({ children }: ContactPopupProps) {
   return (
     <>
       {/* Trigger — renders whatever is passed as children */}
-      <span onClick={() => setOpen(true)} className="cursor-pointer">
+      <button type="button" onClick={() => setOpen(true)} className="cursor-pointer inline-flex" aria-haspopup="dialog">
         {children}
-      </span>
+      </button>
 
       {/* Overlay + Modal */}
       <AnimatePresence>
@@ -80,7 +81,7 @@ export default function ContactPopup({ children }: ContactPopupProps) {
                 <div className="px-6 pb-6 flex flex-col gap-3">
                   {/* Call */}
                   <a
-                    href="tel:02125054001"
+                    href={SITE.phoneHref}
                     className="group flex items-center gap-4 w-full px-5 py-4 rounded-2xl bg-[#E35205] hover:bg-[#c94904] active:scale-[0.97] transition-all duration-200 shadow-[0_4px_20px_rgba(227,82,5,0.35)]"
                     onClick={() => setOpen(false)}
                   >
@@ -89,13 +90,13 @@ export default function ContactPopup({ children }: ContactPopupProps) {
                     </div>
                     <div className="text-left">
                       <p className="text-white font-semibold text-sm leading-none">Arama Yap</p>
-                      <p className="text-white/75 text-xs mt-1">0212 505 40 01</p>
+                      <p className="text-white/75 text-xs mt-1">{SITE.phone}</p>
                     </div>
                   </a>
 
                   {/* WhatsApp */}
                   <a
-                    href="https://wa.me/905435094151"
+                    href={SITE.whatsappHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="group flex items-center gap-4 w-full px-5 py-4 rounded-2xl bg-[#25D366] hover:bg-[#1fbb58] active:scale-[0.97] transition-all duration-200 shadow-[0_4px_20px_rgba(37,211,102,0.3)]"
@@ -106,7 +107,7 @@ export default function ContactPopup({ children }: ContactPopupProps) {
                     </div>
                     <div className="text-left">
                       <p className="text-white font-semibold text-sm leading-none">WhatsApp Bilgi Hattı</p>
-                      <p className="text-white/75 text-xs mt-1">0543 509 41 51</p>
+                      <p className="text-white/75 text-xs mt-1">{SITE.whatsapp}</p>
                     </div>
                   </a>
                 </div>

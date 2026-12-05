@@ -6,6 +6,7 @@ import { Link } from '@/navigation';
 import { ArrowLeft, ArrowRight, CheckCircle2, Cpu, MessageCircle } from 'lucide-react';
 import { HeroHighlight } from '@/components/ui/hero-highlight';
 import dynamic from 'next/dynamic';
+import { SITE } from '@/config/site';
 
 const MarketingBadges = dynamic(() => import('@/components/ui/marketing-badges'), {
   ssr: false,
@@ -94,7 +95,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
       <div className="fixed top-0 left-1/2 -translate-x-1/2 w-[900px] h-[600px] bg-[#E35205]/8  rounded-full pointer-events-none -z-10" />
 
       {/* ── BACK NAV ─────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6 pt-36 pb-0">
+      <div className="max-w-5xl mx-auto px-6 pt-28 md:pt-36 pb-0">
         <motion.div initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}>
           <Link
             href="/services"
@@ -118,7 +119,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
           variants={fadeUp}
           initial="hidden"
           animate="visible"
-          className="text-5xl md:text-7xl font-bold tracking-tighter leading-[1.04] bg-gradient-to-b from-slate-900 to-slate-900/50 dark:from-white dark:to-white/50 bg-clip-text text-transparent mb-10"
+          className="text-4xl sm:text-5xl md:text-7xl font-bold tracking-tighter leading-[1.04] bg-gradient-to-b from-slate-900 to-slate-900/50 dark:from-white dark:to-white/50 bg-clip-text text-transparent mb-10"
         >
           {i18n.item_title}
         </motion.h1>
@@ -176,9 +177,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
             </ul>
             <div className="mt-8 pt-8 border-t border-black/5 dark:border-white/5">
               <a
-                href="tel:+902125054001"
-                target="_blank"
-                rel="noopener noreferrer"
+                href={SITE.phoneHref}
                 className="group flex items-center justify-center gap-2 w-full px-6 py-4 rounded-2xl bg-[#E35205] hover:bg-[#A03500] text-white font-semibold text-sm transition-all hover:scale-[1.02] active:scale-[0.98] shadow-[0_0_24px_rgba(227,82,5,0.35)]"
                 style={{ backgroundColor: '#E35205' }}
               >
@@ -231,7 +230,7 @@ export default function ServiceSlugContent({ slug, images, i18n }: Props) {
           >
             <Image
               src={images.tech}
-              alt={`${i18n.item_title} technology`}
+              alt={`${i18n.item_title} programı — ${images.alt}`}
               fill
               className="object-cover opacity-55"
               sizes="(max-width: 1024px) 100vw, 50vw"

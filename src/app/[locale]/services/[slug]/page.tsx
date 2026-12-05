@@ -1,38 +1,34 @@
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { locales } from '@/config/locales';
+import { SERVICE_SLUGS, isServiceSlug, type ServiceSlug } from '@/config/site';
+import JsonLd from '@/components/shared/JsonLd';
+import { breadcrumbJsonLd, pageUrl, ORG_ID } from '@/lib/seo';
 import ServiceSlugContent from './ServiceSlugContent';
 
-const VALID_SLUGS = [
-  '9-sinif', '10-sinif', '11-sinif', '12-sinif', 'mezun',
-  '12-sinif-vip', 'mezun-vip', 'acik-lise',
-  'deneme-kulubu', 'ozel-ders',
-] as const;
-
-type ServiceSlug = (typeof VALID_SLUGS)[number];
+const SCHOOL = '/okul/okul.jpeg';
+const STUDY = 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80';
+const CLASS_A = 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80';
+const CLASS_B = 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80';
 
 const slugImages: Record<ServiceSlug, { hero: string; tech: string; alt: string }> = {
-  '9-sinif':       { hero: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: '9. sınıf ders programı' },
-  '10-sinif':      { hero: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: '10. sınıf ders programı' },
-  '11-sinif':      { hero: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: '11. sınıf YKS hazırlık' },
-  '12-sinif':      { hero: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: '12. sınıf YKS hazırlık' },
-  'mezun':         { hero: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: 'Mezun YKS hazırlık' },
-  '12-sinif-vip':  { hero: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: '12. sınıf VIP YKS hazırlık' },
-  'mezun-vip':     { hero: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: 'Mezun VIP YKS hazırlık' },
-  'acik-lise':     { hero: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80', alt: 'Açık Lise Dershanesi' },
-  'deneme-kulubu': { hero: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80', alt: 'Deneme kulübü ve sınav analizi' },
-  'ozel-ders':     { hero: 'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=80', alt: 'Birebir özel ders' },
-};
-
-const defaultImages = {
-  hero: 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1400&q=80',
-  tech: 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1400&q=80',
-  alt: 'Şirinevler Final Dershanesi programları',
+  '6-sinif':       { hero: CLASS_A, tech: SCHOOL, alt: 'Bahçelievler 6. sınıf kursu — Sevinç Dershanesi' },
+  '7-sinif':       { hero: CLASS_B, tech: SCHOOL, alt: 'Bahçelievler 7. sınıf kursu — Sevinç Dershanesi' },
+  '8-sinif':       { hero: SCHOOL,  tech: STUDY,  alt: 'Bahçelievler LGS kursu — 8. sınıf deneme sınavı' },
+  '9-sinif':       { hero: CLASS_A, tech: STUDY,  alt: 'Bahçelievler 9. sınıf kursu — Sevinç Dershanesi' },
+  '10-sinif':      { hero: CLASS_B, tech: STUDY,  alt: 'Bahçelievler 10. sınıf kursu — Sevinç Dershanesi' },
+  '11-sinif':      { hero: CLASS_A, tech: SCHOOL, alt: 'Bahçelievler 11. sınıf YKS kursu' },
+  '12-sinif':      { hero: SCHOOL,  tech: STUDY,  alt: 'Bahçelievler 12. sınıf YKS kursu — deneme sınavı' },
+  'mezun':         { hero: CLASS_B, tech: SCHOOL, alt: 'Bahçelievler mezun YKS kursu' },
+  '8-sinif-vip':   { hero: CLASS_A, tech: SCHOOL, alt: 'Bahçelievler VIP LGS kursu' },
+  '12-sinif-vip':  { hero: CLASS_B, tech: SCHOOL, alt: 'Bahçelievler VIP YKS kursu' },
+  'deneme-kulubu': { hero: SCHOOL,  tech: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1400&q=80', alt: 'Bahçelievler deneme kulübü — LGS ve YKS denemeleri' },
+  'ozel-ders':     { hero: 'https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?w=1400&q=80', tech: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1400&q=80', alt: 'Bahçelievler birebir özel ders' },
 };
 
 export function generateStaticParams() {
   return locales.flatMap((locale) =>
-    VALID_SLUGS.map((slug) => ({ locale, slug }))
+    SERVICE_SLUGS.map((slug) => ({ locale, slug }))
   );
 }
 
@@ -43,7 +39,7 @@ export default async function ServicePage({
 }) {
   const { locale, slug } = await params;
 
-  if (!VALID_SLUGS.includes(slug as ServiceSlug)) {
+  if (!isServiceSlug(slug)) {
     notFound();
   }
 
@@ -78,7 +74,34 @@ export default async function ServicePage({
     features: t.raw(`items.${slug}.features`) as string[],
   };
 
-  const images = slugImages[slug as ServiceSlug] ?? defaultImages;
+  const images = slugImages[slug];
 
-  return <ServiceSlugContent slug={slug} images={images} i18n={i18n} />;
+  const course = {
+    '@context': 'https://schema.org',
+    '@type': 'Course',
+    name: `${i18n.item_title} Programı — Bahçelievler Sevinç Dershanesi`,
+    description: t(`items.${slug}.meta_description`),
+    url: pageUrl(`/services/${slug}`),
+    inLanguage: 'tr-TR',
+    provider: { '@id': ORG_ID },
+    hasCourseInstance: {
+      '@type': 'CourseInstance',
+      courseMode: 'Onsite',
+      location: { '@id': ORG_ID },
+    },
+  };
+
+  return (
+    <>
+      <JsonLd data={course} />
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: 'Ana Sayfa', path: '' },
+          { name: i18n.title, path: '/services' },
+          { name: i18n.item_title, path: `/services/${slug}` },
+        ])}
+      />
+      <ServiceSlugContent slug={slug} images={images} i18n={i18n} />
+    </>
+  );
 }

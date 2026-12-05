@@ -3,6 +3,8 @@
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, Loader2, ArrowRight } from "lucide-react";
+import { Link } from "@/navigation";
+import { SITE, LEGAL_PAGES } from "@/config/site";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -28,10 +30,12 @@ export default function FormPage() {
 
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setLoading(true);
+    setError(false);
 
     try {
       const message = `
@@ -51,17 +55,18 @@ Not: ${formData.note || "-"}
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: `${formData.studentName} (Veli: ${formData.parentName})`,
-          email: formData.email || "form@landing.com",
+          email: formData.email,
+          phone: formData.phone,
           subject: `Reklam Formu - ${formData.grade} - ${formData.program}`,
           message: message,
         }),
       });
 
-      if (res.ok) {
-        setSuccess(true);
-      }
-    } catch (error) {
-      console.error("Form gönderimi başarısız:", error);
+      if (!res.ok) throw new Error("request failed");
+      setSuccess(true);
+    } catch (err) {
+      console.error("Form gönderimi başarısız:", err);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -98,7 +103,7 @@ Not: ${formData.note || "-"}
   }
 
   return (
-    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-6 py-20">
+    <section className="relative min-h-screen flex items-center justify-center bg-gradient-to-b from-background via-background to-muted px-4 sm:px-6 pt-28 pb-20">
       {/* Form Container */}
       <motion.div
         custom={0}
@@ -107,7 +112,7 @@ Not: ${formData.note || "-"}
         animate="visible"
         className="relative w-full max-w-2xl mx-auto"
       >
-        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-black/10 dark:border-white/10 p-8 shadow-[0_20px_60px_rgba(227,82,5,0.15)]">
+        <div className="bg-white dark:bg-slate-900 rounded-2xl border border-black/10 dark:border-white/10 p-5 sm:p-8 shadow-[0_20px_60px_rgba(227,82,5,0.15)]">
           {/* Header */}
           <div className="text-center mb-8">
             <motion.div
@@ -351,6 +356,18 @@ Not: ${formData.note || "-"}
                 placeholder="Eklemek istediğiniz herhangi bir not..."
               />
             </motion.div>
+
+            <label className="flex items-start gap-3 text-xs text-slate-500 dark:text-white/50 leading-relaxed cursor-pointer">
+              <input type="checkbox" required className="mt-0.5 h-4 w-4 shrink-0 accent-[#E35205]" />
+              <span>
+                <Link href={LEGAL_PAGES.kvkk} target="_blank" className="underline text-[#E35205]">KVKK Aydınlatma Metni</Link>’ni okudum; başvurum için kişisel verilerimin işlenmesini kabul ediyorum.
+              </span>
+            </label>
+            {error && (
+              <p className="text-sm text-red-500">
+                Başvuru gönderilemedi. Lütfen tekrar deneyin ya da <a href={SITE.phoneHref} className="underline">{SITE.phone}</a> numarasını arayın.
+              </p>
+            )}
 
             {/* Submit Button */}
             <motion.button

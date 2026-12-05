@@ -96,29 +96,21 @@ export function SectionHeader({ title }: { title: string }) {
 interface ServicesGridProps {
   pageTitle: string;
   pageSubtitle: string;
-  sectionLise: string;
-  sectionMezun: string;
-  sectionVip: string;
-  sectionDestek: string;
+  sections: Array<{ title: string; slugs: string[] }>;
   cards: Array<{ slug: string; icon: string; span?: string; title: string; description: string }>;
 }
 
-export default function ServicesPageClient({ pageTitle, pageSubtitle, sectionLise, sectionMezun, sectionVip, sectionDestek, cards }: ServicesGridProps) {
-  const lise = cards.filter(c => ['9-sinif','10-sinif','11-sinif','12-sinif'].includes(c.slug));
-  const mezun = cards.filter(c => ['mezun','acik-lise'].includes(c.slug));
-  const vip = cards.filter(c => ['12-sinif-vip','mezun-vip'].includes(c.slug));
-  const destek = cards.filter(c => ['ozel-ders','deneme-kulubu'].includes(c.slug));
-
+export default function ServicesPageClient({ pageTitle, pageSubtitle, sections, cards }: ServicesGridProps) {
   return (
-    <div className="min-h-screen pt-40 pb-32 relative overflow-hidden bg-transparent z-10">
+    <div className="min-h-screen pt-32 md:pt-40 pb-24 md:pb-32 relative overflow-hidden bg-transparent z-10">
       <div className="absolute top-0 right-0 w-full h-[800px] bg-primary/5  rounded-full -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="mb-32">
+        <div className="mb-20 md:mb-32">
           <motion.h1
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-6xl md:text-8xl font-bold mb-8 tracking-tighter"
+            className="text-5xl md:text-8xl font-bold mb-8 tracking-tighter"
           >
             {pageTitle}
           </motion.h1>
@@ -126,47 +118,23 @@ export default function ServicesPageClient({ pageTitle, pageSubtitle, sectionLis
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-2xl text-foreground/40 font-light max-w-2xl"
+            className="text-xl md:text-2xl text-foreground/40 font-light max-w-2xl"
           >
             {pageSubtitle}
           </motion.p>
         </div>
 
-        <section className="mb-32">
-          <SectionHeader title={sectionLise} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {lise.map((card) => (
-              <ServiceCard key={card.slug} {...card} />
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-32">
-          <SectionHeader title={sectionMezun} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mezun.map((card) => (
-              <ServiceCard key={card.slug} {...card} />
-            ))}
-          </div>
-        </section>
-
-        <section className="mb-32">
-          <SectionHeader title={sectionVip} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {vip.map((card) => (
-              <ServiceCard key={card.slug} {...card} />
-            ))}
-          </div>
-        </section>
-
-        <section>
-          <SectionHeader title={sectionDestek} />
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {destek.map((card) => (
-              <ServiceCard key={card.slug} {...card} />
-            ))}
-          </div>
-        </section>
+        {sections.map((section, i) => (
+          <section key={section.title} className={i < sections.length - 1 ? 'mb-20 md:mb-32' : ''}>
+            <SectionHeader title={section.title} />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {section.slugs.map((slug) => {
+                const card = cards.find((c) => c.slug === slug);
+                return card ? <ServiceCard key={slug} {...card} /> : null;
+              })}
+            </div>
+          </section>
+        ))}
       </div>
     </div>
   );

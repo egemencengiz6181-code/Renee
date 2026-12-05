@@ -6,6 +6,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loader2 } from "lucide-react";
 import { GradientButton } from "@/components/ui/gradient-button";
+import { Link } from "@/navigation";
+import { LEGAL_PAGES, SITE } from "@/config/site";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -79,7 +81,7 @@ function Field({ label, placeholder, value, onChange, type = "text" }: {
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all"
+        className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all"
       />
     </div>
   );
@@ -97,7 +99,7 @@ function TextArea({ label, placeholder, value, onChange }: {
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         rows={4}
-        className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all resize-none"
+        className="w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all resize-none"
       />
     </div>
   );
@@ -113,6 +115,7 @@ export default function AnalysisModal() {
   const [form, setForm] = useState<FormData>(INITIAL);
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [error, setError] = useState(false);
 
   // ── Lock body scroll when modal opens ──
   useEffect(() => {
@@ -145,23 +148,24 @@ export default function AnalysisModal() {
 
   const handleClose = () => {
     setOpen(false);
-    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); }, 400);
+    setTimeout(() => { setStep(0); setForm(INITIAL); setSuccess(false); setError(false); }, 400);
   };
 
   const handleSubmit = async () => {
     setLoading(true);
+    setError(false);
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ type: "analysis", ...form }),
       });
-      const data = await res.json();
-      console.log("[AnalysisModal] Response:", data);
+      if (!res.ok) throw new Error("request failed");
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {
       console.error(e);
+      setError(true);
     } finally {
       setLoading(false);
     }
@@ -170,10 +174,12 @@ export default function AnalysisModal() {
   const canNext = (() => {
     if (step === 0) return form.path !== null;
     if (step === 1) {
-      if (form.path === "existing") return !!form.name && !!form.email;
-      return !!form.sector && !!form.name && !!form.email;
+      // Velilerin çoğu telefonla dönüş istiyor: e-posta veya telefondan biri yeterli.
+      const reachable = !!form.email || form.phone.replace(/\D/g, "").length >= 10;
+      if (form.path === "existing") return !!form.name && reachable;
+      return !!form.sector && !!form.name && reachable;
     }
-    if (step === 2) return !!form.request;
+    if (step === 2) return true; // ek not isteğe bağlı
     return true;
   })();
 
@@ -202,13 +208,16 @@ export default function AnalysisModal() {
                   onClick={handleClose}
                 >
               <div
-                className="relative w-full max-w-lg bg-white dark:bg-[#0a0514] border border-[#E35205]/20 rounded-3xl shadow-[0_0_80px_rgba(227,82,5,0.2)] overflow-hidden"
+                role="dialog"
+                aria-modal="true"
+                aria-label={at('eyebrow')}
+                className="relative w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto overscroll-contain bg-white dark:bg-[#0a0514] border border-[#E35205]/20 rounded-3xl shadow-[0_0_80px_rgba(227,82,5,0.2)]"
                 onClick={(e) => e.stopPropagation()}
               >
                 {/* Purple glow top */}
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[400px] h-[200px] bg-[#E35205]/10  rounded-full pointer-events-none" />
 
-                <div className="relative p-8">
+                <div className="relative p-5 sm:p-8">
                   {/* Header */}
                   <div className="flex items-center justify-between mb-2">
                     <div>
@@ -221,7 +230,8 @@ export default function AnalysisModal() {
                     </div>
                     <button
                       onClick={handleClose}
-                      className="w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
+                      aria-label="Kapat"
+                      className="w-9 h-9 shrink-0 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-400 dark:text-white/40 hover:text-slate-900 dark:hover:text-white hover:border-black/30 dark:hover:border-white/30 transition-all"
                     >
                       <X className="w-4 h-4" />
                     </button>
@@ -319,6 +329,15 @@ export default function AnalysisModal() {
                           value={form.request}
                           onChange={(v) => set("request", v)}
                         />
+                        <p className="text-[11px] leading-relaxed text-slate-500 dark:text-white/40">
+                          Formu göndererek kişisel verilerinizin talebinize dönüş yapılması amacıyla işlenmesine ilişkin{" "}
+                          <Link href={LEGAL_PAGES.kvkk} target="_blank" className="underline text-[#E35205]">KVKK Aydınlatma Metni</Link>’ni okuduğunuzu kabul etmiş olursunuz.
+                        </p>
+                        {error && (
+                          <p className="text-sm text-red-500">
+                            Talebiniz gönderilemedi. Lütfen tekrar deneyin ya da <a href={SITE.phoneHref} className="underline">{SITE.phone}</a> numarasını arayın.
+                          </p>
+                        )}
                       </motion.div>
                     )}
 

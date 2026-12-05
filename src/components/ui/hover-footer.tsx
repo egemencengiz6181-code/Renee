@@ -3,9 +3,9 @@
 import { useRef, useEffect, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import { Mail, MapPin, Phone, ExternalLink } from "lucide-react";
+import { Mail, MapPin, Phone, ExternalLink, Instagram, MessageCircle } from "lucide-react";
+import { SITE, LEGAL_PAGES } from "@/config/site";
 import { useTranslations } from "next-intl";
-import { motion } from "framer-motion";
 
 // ── TextHoverEffect ───────────────────────────────────────────────────────────
 function TextHoverEffect({ text }: { text: string }) {
@@ -110,107 +110,167 @@ export default function HoverFooter() {
   const navLinks = [
     { name: nt("about"), href: "/about" },
     { name: nt("services"), href: "/services" },
+    { name: nt("guidance"), href: "/rehberlik" },
     { name: nt("references"), href: "/references" },
+    { name: nt("blog"), href: "/blog" },
     { name: nt("contact"), href: "/contact" },
   ];
 
-  const socialLinks: { icon: React.ReactNode; href: string; label: string }[] = [];
+  const programLinks = [
+    { name: "LGS Kursu (8. Sınıf)", href: "/services/8-sinif" },
+    { name: "12. Sınıf YKS Kursu", href: "/services/12-sinif" },
+    { name: "Mezun YKS Kursu", href: "/services/mezun" },
+    { name: "VIP Programlar", href: "/services/12-sinif-vip" },
+    { name: "Özel Ders", href: "/services/ozel-ders" },
+    { name: "Deneme Kulübü", href: "/services/deneme-kulubu" },
+  ];
+
+  const legalLinks = [
+    { name: ft("privacy"), href: LEGAL_PAGES.privacy },
+    { name: ft("kvkk"), href: LEGAL_PAGES.kvkk },
+    { name: ft("cookies"), href: LEGAL_PAGES.cookies },
+  ];
+
+  const linkCls =
+    "text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors";
 
   return (
     <footer className="relative overflow-hidden border-t border-black/5 dark:border-white/5 bg-transparent">
       {/* Ambient background */}
       <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] h-[400px] bg-[#E35205]/10  rounded-full" />
+        <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[900px] max-w-full h-[400px] bg-[#E35205]/10  rounded-full" />
       </div>
 
-      <div className="relative max-w-7xl mx-auto px-6 pt-20 pb-8">
+      <div className="relative max-w-7xl mx-auto px-6 pt-16 md:pt-20 pb-8">
         {/* Top grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 pb-16 border-b border-black/5 dark:border-white/5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 pb-12 md:pb-16 border-b border-black/5 dark:border-white/5">
           {/* Brand */}
-          <div className="space-y-6">
-            <Link href="/" className="inline-block pointer-events-auto">
+          <div className="space-y-5">
+            <Link href="/" className="inline-block" aria-label={`${SITE.name} ana sayfa`}>
               <Image
-                src="/logos/Sevinc-Kurs-Logo.png"
-                alt="Bahçelievler Sevinç Dershanesi"
+                src={SITE.logo}
+                alt={SITE.name}
                 width={180}
                 height={60}
                 className="h-16 w-auto object-contain"
               />
             </Link>
-            <p className="text-sm text-slate-500 dark:text-white/30 leading-relaxed max-w-xs">
-              {ft('brand_tagline')}
+            <p className="text-sm text-slate-500 dark:text-white/40 leading-relaxed max-w-xs">
+              {ft("brand_tagline")}
             </p>
             <div className="flex gap-3">
-              {socialLinks.map((s, i) => (
-                <a
-                  key={i}
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  className="w-9 h-9 rounded-full border border-black/8 dark:border-white/8 bg-black/[0.03] dark:bg-white/[0.03] flex items-center justify-center text-slate-400 dark:text-white/30 hover:text-[#E35205] hover:border-[#E35205]/40 transition-all pointer-events-auto"
-                >
-                  {s.icon}
-                </a>
-              ))}
+              <a
+                href={SITE.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/40 hover:text-[#E35205] hover:border-[#E35205]/40 transition-all"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href={SITE.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="w-9 h-9 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/40 hover:text-[#25D366] hover:border-[#25D366]/40 transition-all"
+              >
+                <MessageCircle className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
-          {/* Nav */}
-          <div className="space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('pages')}</p>
-            <ul className="space-y-3">
+          {/* Pages */}
+          <nav aria-label={ft("pages")} className="space-y-5">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/30">{ft("pages")}</p>
+            <ul className="space-y-2.5">
               {navLinks.map((l) => (
                 <li key={l.href}>
-                  <Link
-                    href={l.href}
-                    className="text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors flex items-center gap-1.5 group pointer-events-auto"
-                  >
-                    <ExternalLink className="w-3 h-3 opacity-0 group-hover:opacity-100 text-[#E35205] transition-opacity" />
+                  <Link href={l.href} className={linkCls}>{l.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Programs */}
+          <nav aria-label="Programlar" className="space-y-5">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/30">Programlar</p>
+            <ul className="space-y-2.5">
+              {programLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkCls}>{l.name}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          {/* Contact */}
+          <div className="space-y-5">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/30">{ft("contact")}</p>
+            <address className="not-italic">
+              <ul className="space-y-3.5">
+                <li>
+                  <a href={SITE.phoneHref} className={`flex items-center gap-3 ${linkCls}`}>
+                    <Phone className="w-4 h-4 text-[#E35205] shrink-0" />
+                    {SITE.phone}
+                  </a>
+                </li>
+                <li>
+                  <a href={`mailto:${SITE.email}`} className={`flex items-center gap-3 break-all ${linkCls}`}>
+                    <Mail className="w-4 h-4 text-[#E35205] shrink-0" />
+                    {SITE.email}
+                  </a>
+                </li>
+                <li>
+                  <a href={SITE.mapsUrl} target="_blank" rel="noopener noreferrer" className={`flex items-start gap-3 ${linkCls}`}>
+                    <MapPin className="w-4 h-4 text-[#E35205] shrink-0 mt-0.5" />
+                    <span>{SITE.address.full}</span>
+                  </a>
+                </li>
+                <li>
+                  <a href={SITE.abdPage} target="_blank" rel="noopener" className={`flex items-start gap-3 ${linkCls}`}>
+                    <ExternalLink className="w-4 h-4 text-[#E35205] shrink-0 mt-0.5" />
+                    <span>{ft("abd")}</span>
+                  </a>
+                </li>
+              </ul>
+            </address>
+          </div>
+        </div>
+
+        {/* Legal identity */}
+        <div className="py-8 border-b border-black/5 dark:border-white/5 grid gap-6 md:grid-cols-[1fr_auto] md:items-center">
+          <p className="text-xs leading-relaxed text-slate-500 dark:text-white/40">
+            <span className="font-semibold text-slate-600 dark:text-white/60">{ft("legal_name")}:</span> {SITE.legalName}
+            <span className="mx-2" aria-hidden="true">·</span>
+            {SITE.address.full}
+            <span className="mx-2" aria-hidden="true">·</span>
+            <a href={SITE.abdPage} target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[#E35205]">{SITE.parent.name}</a> kurumudur.
+          </p>
+          <nav aria-label={ft("legal")}>
+            <ul className="flex flex-wrap gap-x-5 gap-y-2">
+              {legalLinks.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-xs text-slate-500 dark:text-white/40 hover:text-[#E35205] underline-offset-2 hover:underline">
                     {l.name}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
-
-          {/* Contact */}
-          <div className="space-y-6">
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-slate-400 dark:text-white/25">{ft('contact')}</p>
-            <ul className="space-y-4">
-              <li>
-                <a href="mailto:bahcelievlersevinckurs@gmail.com" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors group pointer-events-auto">
-                  <Mail className="w-4 h-4 text-[#E35205] shrink-0" />
-                  bahcelievlersevinckurs@gmail.com
-                </a>
-              </li>
-              <li>
-                <a href="tel:+902125054001" className="flex items-center gap-3 text-sm text-slate-500 dark:text-white/40 hover:text-slate-900 dark:hover:text-white transition-colors pointer-events-auto">
-                  <Phone className="w-4 h-4 text-[#E35205] shrink-0" />
-                  0(212) 505 40 01
-                </a>
-              </li>
-              <li className="flex items-start gap-3 text-sm text-slate-500 dark:text-white/40">
-                <MapPin className="w-4 h-4 text-[#E35205] shrink-0 mt-0.5" />
-                <span>{ft('address')}</span>
-              </li>
-            </ul>
-          </div>
+          </nav>
         </div>
 
         {/* TextHoverEffect */}
-        <div className="py-8 -mx-6 px-6 overflow-hidden">
+        <div className="py-6 md:py-8 -mx-6 px-6 overflow-hidden" aria-hidden="true">
           <TextHoverEffect text="SEVİNÇ" />
         </div>
 
         {/* Bottom bar */}
-        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            © {new Date().getFullYear()} Bahçelievler Sevinç Dershanesi. {ft('rights_suffix')}
+        <div className="pt-6 border-t border-black/5 dark:border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+          <p className="text-xs text-slate-400 dark:text-white/30">
+            © {new Date().getFullYear()} {SITE.legalName}. {ft("rights_suffix")}
           </p>
-          <p className="text-xs text-slate-400 dark:text-white/20">
-            {ft('tagline')}
-          </p>
+          <p className="text-xs text-slate-400 dark:text-white/30">{ft("tagline")}</p>
         </div>
       </div>
     </footer>

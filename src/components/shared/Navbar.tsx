@@ -54,6 +54,7 @@ export default function Navbar() {
     { name: t('services'), url: "/services", icon: ChevronDown, hasMegaMenu: true },
     { name: t('guidance'), url: "/rehberlik", icon: Users },
     { name: t('references'), url: "/references", icon: Award },
+    { name: t('blog'), url: "/blog", icon: FileText },
     { name: t('contact'), url: "/contact", icon: BookOpen },
   // eslint-disable-next-line react-hooks/exhaustive-deps
   ], [t])
@@ -106,7 +107,7 @@ export default function Navbar() {
   return (
     <>
     {/* Mobile glass header strip */}
-    <div className="md:hidden fixed top-0 left-0 right-0 z-50 pointer-events-none"
+    <div className="lg:hidden fixed top-0 left-0 right-0 z-50 pointer-events-none"
       style={{
         backdropFilter: 'blur(25px)',
         WebkitBackdropFilter: 'blur(25px)',
@@ -117,23 +118,23 @@ export default function Navbar() {
       <div className="h-[74px]" />
     </div>
 
-    <header className="fixed top-0 left-0 right-0 z-50 w-full px-6 md:px-12 py-5 flex items-center justify-between pointer-events-none">
+    <header className="fixed top-0 left-0 right-0 z-50 w-full px-5 sm:px-6 lg:px-8 xl:px-12 py-5 flex items-center justify-between pointer-events-none">
       {/* Logo - Sol Taraf */}
-      <div className="pointer-events-auto w-[200px] md:w-[260px] flex items-center">
-        <Link href="/" className="flex items-center">
+      <div className="pointer-events-auto w-auto xl:w-[220px] flex items-center shrink-0">
+        <Link href="/" className="flex items-center" aria-label="Bahçelievler Sevinç Dershanesi ana sayfa">
           <Image 
             src="/logos/Sevinc-Kurs-Logo.png" 
             alt="Bahçelievler Sevinç Dershanesi" 
             width={240} 
             height={72} 
-            className="h-[64px] md:h-[80px] w-auto object-contain"
+            className="h-[56px] sm:h-[64px] lg:h-[68px] xl:h-[80px] w-auto object-contain"
             priority
           />
         </Link>
       </div>
 
       {/* Nav Linkleri - Orta Kısım (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex flex-col items-center">
+      <nav aria-label="Ana menü" className="pointer-events-auto hidden lg:flex flex-col items-center">
         <div className="flex items-center gap-1 bg-white/10 dark:bg-black/25 border border-white/20 dark:border-white/10  py-1 px-1 rounded-full shadow-xl relative max-w-fit" style={{ backdropFilter: 'blur(24px)', WebkitBackdropFilter: 'blur(24px)' }}>
           {navItems.map((item) => {
             const isActive = activeTab === item.name
@@ -143,12 +144,12 @@ export default function Navbar() {
                 key={item.name}
                 onMouseEnter={() => item.hasMegaMenu ? openMenu(item.name) : undefined}
                 onMouseLeave={() => item.hasMegaMenu ? closeMenu() : undefined}
-                className="relative"
+                className={cn("relative", item.url === "/" && "hidden xl:block")}
               >
                 <Link
                   href={item.url}
                   className={cn(
-                    "relative cursor-pointer text-sm font-semibold px-6 py-2 rounded-full transition-colors flex items-center gap-2",
+                    "relative cursor-pointer text-[13px] xl:text-sm font-semibold px-2.5 xl:px-5 py-2 rounded-full whitespace-nowrap transition-colors flex items-center gap-2",
                     "text-black/70 hover:text-black dark:text-white/80 dark:hover:text-white",
                     isActive && "text-black dark:text-white"
                   )}
@@ -198,7 +199,7 @@ export default function Navbar() {
               transition={{ duration: 0.18 }}
               onMouseEnter={() => openMenu(servicesLabel)}
               onMouseLeave={() => closeMenu()}
-              className="absolute top-full mt-3 w-[640px] p-6 rounded-[32px] shadow-2xl z-50 border border-white/10"
+              className="absolute top-full mt-3 w-[640px] max-w-[calc(100vw-2rem)] p-6 rounded-[32px] shadow-2xl z-50 border border-white/10"
               style={{
                 backdropFilter: 'blur(30px)',
                 WebkitBackdropFilter: 'blur(30px)',
@@ -225,18 +226,19 @@ export default function Navbar() {
             </motion.div>
           )}
         </AnimatePresence>
-      </div>
+      </nav>
 
       {/* Sağ taraf - Analiz butonu (sadece desktop) */}
-      <div className="pointer-events-auto hidden md:flex items-center justify-end w-[225px]">
+      <div className="pointer-events-auto hidden lg:flex items-center justify-end xl:w-[220px] shrink-0">
         <AnalysisModal />
       </div>
 
       {/* Hamburger butonu (sadece mobil) */}
       <button
-        className="pointer-events-auto md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
+        className="pointer-events-auto lg:hidden flex items-center justify-center w-11 h-11 rounded-full bg-black/10 dark:bg-white/10 border border-black/10 dark:border-white/10  text-black dark:text-white"
         onClick={() => setIsMobileOpen((v) => !v)}
-        aria-label="Menüyü aç/kapat"
+        aria-label={isMobileOpen ? "Menüyü kapat" : "Menüyü aç"}
+        aria-expanded={isMobileOpen}
       >
         <AnimatePresence mode="wait" initial={false}>
           {isMobileOpen ? (
@@ -261,7 +263,7 @@ export default function Navbar() {
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: "100%" }}
           transition={{ type: "spring", stiffness: 260, damping: 30 }}
-          className="fixed inset-0 z-40 flex flex-col md:hidden"
+          className="fixed inset-0 z-40 flex flex-col lg:hidden"
           style={{
             backdropFilter: 'blur(28px)',
             WebkitBackdropFilter: 'blur(28px)',

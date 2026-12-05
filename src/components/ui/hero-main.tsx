@@ -67,8 +67,6 @@ export default function HeroMain() {
           className="object-cover object-center opacity-[0.06]"
           sizes="100vw"
           quality={30}
-          loading="eager"
-          priority
         />
       </div>
 
@@ -101,7 +99,7 @@ export default function HeroMain() {
             >
               <span className="w-1.5 h-1.5 rounded-full bg-[#E35205] animate-pulse" />
               <span className="text-xs font-semibold tracking-[0.25em] uppercase text-[#E35205]/80">
-                Bahçelievler / İstanbul
+                Bahçelievler YKS &amp; LGS Kursu
               </span>
             </motion.div>
 
@@ -113,6 +111,9 @@ export default function HeroMain() {
               animate="visible"
               className="text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl font-bold tracking-tighter leading-[1.06] text-slate-900 dark:text-white mb-6"
             >
+              <span className="block text-base sm:text-lg font-semibold tracking-normal text-slate-500 dark:text-white/50 mb-3">
+                Bahçelievler Sevinç Dershanesi
+              </span>
               {t("title_prefix")}{" "}
               <span
                 style={{

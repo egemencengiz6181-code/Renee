@@ -2,7 +2,9 @@ import type { Metadata } from 'next';
 import HeroMain from '@/components/ui/hero-main';
 import ServicesGrid from '@/components/sections/ServicesGrid';
 import { getTranslations } from 'next-intl/server';
-import Link from 'next/link';
+import { Link } from '@/navigation';
+import LocalSeo from '@/components/sections/LocalSeo';
+import { buildMetadata } from '@/lib/seo';
 import dynamic from 'next/dynamic';
 
 const TestimonialsSection = dynamic(() => import('@/components/sections/Testimonials'));
@@ -17,25 +19,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Index' });
-  const origin = 'https://www.bahcelievlersevinc.com';
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: {
-      canonical: `${origin}/${locale}`,
-      languages: { tr: `${origin}/tr`, en: `${origin}/en` },
-    },
-    openGraph: {
-      title: t('title'),
-      description: t('description'),
-      url: `${origin}/${locale}`,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('title'),
-      description: t('description'),
-    },
-  };
+  return buildMetadata({ title: t('title'), description: t('description'), locale, absoluteTitle: true });
 }
 
 export default async function IndexPage({
@@ -57,7 +41,7 @@ export default async function IndexPage({
         <ServicesGrid />
 
         {/* Neden Biz */}
-        <section className="py-32 relative overflow-hidden">
+        <section className="py-20 md:py-32 relative overflow-hidden">
           {/* Watermark arka plan yazısı */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-0 overflow-hidden">
             <ShimmerText className="text-[clamp(4rem,14vw,11rem)] font-black tracking-tighter leading-none uppercase">
@@ -66,11 +50,11 @@ export default async function IndexPage({
           </div>
           <div className="max-w-5xl mx-auto px-6 text-center relative z-10">
             <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-primary mb-4">{t('title')}</h2>
-            <p className="text-3xl md:text-5xl font-bold tracking-tighter leading-tight text-slate-900 dark:text-white mb-8">
+            <p className="text-2xl sm:text-3xl md:text-5xl font-bold tracking-tighter leading-tight text-slate-900 dark:text-white mb-8">
               {t('description')}
             </p>
             <Link 
-              href={`/${locale}/contact`}
+              href="/contact"
               className="inline-flex items-center px-8 py-4 bg-[#E21F26] hover:bg-[#BE1821] text-white font-medium rounded-full transition-all hover:scale-105 active:scale-95 shadow-[0_0_20px_rgba(226,31,38,0.3)]"
             >
               {t('cta')}
@@ -89,10 +73,11 @@ export default async function IndexPage({
               </span>
             </>
           }
-          description="Şirinevler Final Dershanesi, 9. sınıftan mezun seviyesine kadar öğrencilerin YKS’de hedef üniversitelerine ulaşmalarını sağlamak için deneyimli öğretmen kadrosu ve zengin eğitim materyalleriyle akademik seviyelerini yükseltmeye odaklanır. Sunduğumuz programlar öğrencilerin yalnızca teorik bilgi değil, aynı zamanda pratik becerilerini de geliştirerek sınavlarda yüksek başarı göstermelerini sağlar."
+          description="Bahçelievler Sevinç Dershanesi, 9. sınıftan mezun seviyesine kadar öğrencilerin YKS’de hedef üniversitelerine ulaşmalarını sağlamak için deneyimli öğretmen kadrosu ve zengin eğitim materyalleriyle akademik seviyelerini yükseltmeye odaklanır. Sunduğumuz programlar öğrencilerin yalnızca teorik bilgi değil, aynı zamanda pratik becerilerini de geliştirerek sınavlarda yüksek başarı göstermelerini sağlar."
         />
 
         <TestimonialsSection items={testimonialItems} title={testimonialsTitle} subtitle={testimonialsSubtitle} />
+        <LocalSeo />
         <LetsWorkSection />
       </div>
     </>

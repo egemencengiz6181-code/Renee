@@ -2,18 +2,20 @@
 
 import React, { useState, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import { type LucideIcon, ArrowRight, BookOpen, GraduationCap, Trophy, FileText, Users, Star, Award } from 'lucide-react';
+import { type LucideIcon, ArrowRight, BookOpen, GraduationCap, Trophy, FileText, Users, Star } from 'lucide-react';
 import { Link } from '@/navigation';
 
 const SLUG_ICONS: Record<string, LucideIcon> = {
+  '6-sinif':        BookOpen,
+  '7-sinif':        BookOpen,
+  '8-sinif':        Trophy,
   '9-sinif':        BookOpen,
   '10-sinif':       BookOpen,
   '11-sinif':       GraduationCap,
   '12-sinif':       Trophy,
   'mezun':          GraduationCap,
+  '8-sinif-vip':    Star,
   '12-sinif-vip':   Star,
-  'mezun-vip':      Award,
-  'acik-lise':      BookOpen,
   'deneme-kulubu':  FileText,
   'ozel-ders':      Users,
 };
@@ -40,8 +42,10 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
   return (
     <div
       className="relative h-[420px] w-full perspective-1000 group cursor-pointer select-none"
-      onMouseEnter={() => setIsFlipped(true)}
-      onMouseLeave={() => setIsFlipped(false)}
+      // Dokunmatik ekranda mouseenter + click birlikte tetiklenip kartı geri
+      // çeviriyordu; hover yalnızca gerçek fare için.
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setIsFlipped(true); }}
+      onPointerLeave={(e) => { if (e.pointerType === 'mouse') setIsFlipped(false); }}
       onClick={handleClick}
     >
       <motion.div
@@ -69,24 +73,24 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
 
         {/* Back Face */}
         <div 
-          className="absolute inset-0 backface-hidden rounded-[32px] border border-primary/30 bg-background/60  p-8 flex flex-col justify-between [transform:rotateY(180deg)]"
+          className="absolute inset-0 backface-hidden rounded-[32px] border border-primary/30 bg-background/60  p-6 flex flex-col justify-between gap-4 [transform:rotateY(180deg)] overflow-hidden"
         >
-          <div className="space-y-6">
+          <div className="space-y-4 min-h-0">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary/20">
                 <Icon className="w-5 h-5 text-primary-light" />
               </div>
-              <h4 className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{title}</h4>
+              <p className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">{title}</p>
             </div>
             
-            <p className="text-sm text-foreground/60 leading-relaxed font-light">
+            <p className="text-sm text-foreground/60 leading-relaxed font-light line-clamp-3">
               {description}
             </p>
 
-            <ul className="space-y-3">
+            <ul className="space-y-2.5">
               {(features ?? []).map((feature, i) => (
-                <li key={i} className="flex items-center gap-2 text-xs text-slate-700 dark:text-white/80">
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary" />
+                <li key={i} className="flex items-start gap-2 text-xs text-slate-700 dark:text-white/80">
+                  <div className="w-1.5 h-1.5 mt-1 rounded-full bg-primary shrink-0" />
                   {feature}
                 </li>
               ))}
@@ -95,7 +99,8 @@ export default function ReneeServiceCard({ title, description, slug, href, featu
 
           <Link 
             href={href}
-            className="w-full py-4 rounded-2xl bg-primary hover:bg-primary-light text-white text-sm font-bold transition-all text-center shadow-[0_0_20px_rgba(226,31,38,0.3)] flex items-center justify-center gap-2 group/btn"
+            aria-label={`${title} programı detayları`}
+            className="w-full shrink-0 py-4 rounded-2xl bg-primary hover:bg-primary-light text-white text-sm font-bold transition-all text-center shadow-[0_0_20px_rgba(226,31,38,0.3)] flex items-center justify-center gap-2 group/btn"
           >
             <span>Detayları Gör</span>
             <ArrowRight className="w-4 h-4 group-hover/btn:translate-x-1 transition-transform" />

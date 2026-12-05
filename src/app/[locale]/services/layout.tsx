@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
+import { buildMetadata } from '@/lib/seo';
 
 export async function generateMetadata({
   params,
@@ -8,30 +9,12 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: 'Services' });
-  const origin = 'https://www.bahcelievlersevinc.com';
-  const path = `${origin}/${locale}/services`;
-
-  return {
+  return buildMetadata({
     title: t('meta_title'),
     description: t('meta_description'),
-    alternates: {
-      canonical: path,
-      languages: {
-        tr: `${origin}/tr/services`,
-        en: `${origin}/en/services`,
-      },
-    },
-    openGraph: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-      url: path,
-      locale: locale === 'en' ? 'en_US' : 'tr_TR',
-    },
-    twitter: {
-      title: t('meta_title'),
-      description: t('meta_description'),
-    },
-  };
+    path: '/services',
+    locale,
+  });
 }
 
 export default function ServicesLayout({ children }: { children: React.ReactNode }) {

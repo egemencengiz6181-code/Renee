@@ -1,7 +1,7 @@
 {
   "Index": {
-    "title": "Bahçelievler Sevinç Dershanesi | Bahçelievler İstanbul",
-    "description": "Bahçelievler Sevinç Dershanesi — Bahçelievler'de ortaokul, lise ve YKS hazırlık ders programları."
+    "title": "Bahçelievler Dershane | YKS ve LGS Kursu — Bahçelievler Sevinç Dershanesi",
+    "description": "Bahçelievler Sevinç Dershanesi: Bahçelievler’de YKS ve LGS hazırlık kursu. 6-12. sınıf ve mezun programları, VIP sınıflar, deneme kulübü, özel ders ve psikolog destekli rehberlik. ☎ 0(212) 505 40 01"
   },
   "Hero": {
     "eyebrow": "Bahçelievler / İstanbul",
@@ -19,8 +19,8 @@
     "cta": "Kayıt ve Bilgi Al"
   },
   "Services": {
-    "meta_title": "Programlarımız | Bahçelievler Sevinç Dershanesi",
-    "meta_description": "Ortaokul, lise ve YKS öğrencilerine yönelik kapsamlı ve kişiselleştirilmiş ders programları.",
+    "meta_title": "Programlarımız — Bahçelievler YKS, LGS ve Mezun Kursu",
+    "meta_description": "Bahçelievler Sevinç Dershanesi programları: 6, 7, 8. sınıf LGS hazırlık; 9-12. sınıf ve mezun YKS hazırlık; 8. ve 12. sınıf VIP, deneme kulübü ve birebir özel ders.",
     "title": "Programlarımız",
     "subtitle": "Her öğrencinin hedefine özel, uzmanlıkla hazırlanmış ders programları.",
     "cta": "Bilgi Al",
@@ -31,10 +31,10 @@
     "scope": "Kapsam",
     "about_suffix": "Hakkında",
     "sections": {
-      "ortaokul": "Ortaokul Programı",
-      "lise": "Lise Programı",
-      "destek": "Destek & Analiz",
-      "vip": "VIP Programlar"
+      "ortaokul": "Ortaokul & LGS Programları",
+      "lise": "Lise & Mezun YKS Programları",
+      "vip": "VIP Programlar",
+      "destek": "Destek Programları"
     },
     "items": {
       "6-sinif": {
@@ -64,8 +64,8 @@
           "REP kapsamında dersler",
           "80 saat soru çözüm"
         ],
-        "meta_title": "6. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "6. sınıf öğrencileri için haftalık 12 ders saati, 36 hafta 432 saat eğitim, psikolog ve rehberlik destekli program."
+        "meta_title": "6. Sınıf Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 6. sınıf kursu: haftada 12 saat ders, İngilizce dahil, yılda 6 deneme, psikolog ve rehberlik desteği. 36 hafta 432 saat eğitim."
       },
       "7-sinif": {
         "title": "7. Sınıf",
@@ -94,8 +94,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "7. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "7. sınıf öğrencileri için haftalık 12 ders saati, yılda 8 deneme, psikolog ve rehberlik destekli program."
+        "meta_title": "7. Sınıf Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 7. sınıf kursu: haftada 12 saat ders, yılda 8 deneme + deneme kulübü, 240 saat soru çözüm, psikolog ve rehberlik desteği."
       },
       "8-sinif": {
         "title": "8. Sınıf",
@@ -124,8 +124,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "8. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "8. sınıf öğrencileri için haftalık 12 ders saati, yılda 30 deneme, psikolog ve rehberlik destekli LGS hazırlık programı."
+        "meta_title": "8. Sınıf LGS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler LGS kursu: 8. sınıf için haftada 12 saat ders, yılda 30 LGS denemesi, sıfır hata kitapçığı, psikolog ve rehberlik destekli hazırlık."
       },
       "9-sinif": {
         "title": "9. Sınıf",
@@ -153,8 +153,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "9. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "9. sınıf öğrencileri için haftalık 12 ders saati, yılda 8 deneme, psikolog ve rehberlik destekli program."
+        "meta_title": "9. Sınıf Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 9. sınıf kursu: lise müfredatına uyum ve erken YKS hazırlığı. Haftada 12 saat ders, yılda 8 deneme, rehberlik ve psikolog desteği."
       },
       "10-sinif": {
         "title": "10. Sınıf",
@@ -182,8 +182,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "10. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "10. sınıf öğrencileri için haftalık 12 ders saati, yılda 8 deneme, psikolog ve rehberlik destekli program."
+        "meta_title": "10. Sınıf Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 10. sınıf kursu: haftada 12 saat ders, yılda 8 deneme, 240 saat soru çözüm ve YKS’ye sağlam altyapı."
       },
       "11-sinif": {
         "title": "11. Sınıf",
@@ -211,8 +211,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "11. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "11. sınıf öğrencileri için haftalık 14 ders saati, yılda 15 TYT-AYT denemesi, psikolog ve rehberlik destekli program."
+        "meta_title": "11. Sınıf YKS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 11. sınıf YKS kursu: haftada 14 saat ders, yılda 15 TYT-AYT denemesi + deneme kulübü, rehberlik ve psikolog desteği."
       },
       "12-sinif": {
         "title": "12. Sınıf",
@@ -241,8 +241,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "12. Sınıf Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "12. sınıf öğrencileri için haftalık 16 ders saati, 26 TYT + 14 AYT toplam 40 deneme sınavı, psikolog ve rehberlik destekli program."
+        "meta_title": "12. Sınıf YKS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler 12. sınıf YKS kursu: haftada 16 saat ders, 26 TYT + 14 AYT toplam 40 deneme, sıfır hata kitapçığı, rehberlik ve psikolog desteği."
       },
       "mezun": {
         "title": "Mezun",
@@ -271,8 +271,8 @@
           "REP kapsamında dersler",
           "240 saat soru çözüm"
         ],
-        "meta_title": "Mezun Programı | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "Mezun öğrenciler için haftalık 18 ders saati, 26 TYT + 14 AYT toplam 40 deneme sınavı, psikolog ve rehberlik destekli program."
+        "meta_title": "Mezun YKS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler mezun YKS kursu: haftada 18 saat ders + etüt, 40 deneme (26 TYT + 14 AYT), 648 saat eğitim, rehberlik ve psikolog desteği."
       },
       "8-sinif-vip": {
         "title": "8. Sınıf VIP",
@@ -300,8 +300,8 @@
           "Zoom toplantıları",
           "560 saat eğitim (40 hafta)"
         ],
-        "meta_title": "8. Sınıf VIP | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "8. Sınıf VIP programı. Haftada 14 saat ders, yılda 27 deneme, 40 saat özel ders ve koç desteği."
+        "meta_title": "8. Sınıf VIP LGS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler VIP LGS kursu: haftada 14 saat ders, yılda 27 deneme, 40 saat birebir özel ders, haftalık koç çalışması ve Zoom takibi."
       },
       "12-sinif-vip": {
         "title": "12. Sınıf VIP",
@@ -330,8 +330,8 @@
           "Zoom toplantıları",
           "640 saat eğitim (40 hafta)"
         ],
-        "meta_title": "12. Sınıf VIP | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "12. Sınıf VIP programı. Haftada 16 saat ders, 26 TYT + 14 AYT toplam 40 deneme sınavı, 40 saat özel ders ve koç desteği."
+        "meta_title": "12. Sınıf VIP YKS Kursu Bahçelievler",
+        "meta_description": "Bahçelievler VIP YKS kursu: haftada 16 saat ders, 40 deneme, 40 saat birebir özel ders, haftalık koç çalışması ve Zoom takibi."
       },
       "deneme-kulubu": {
         "title": "Deneme Kulübü",
@@ -357,8 +357,8 @@
           "Grup değerlendirme",
           "Gelişim takibi"
         ],
-        "meta_title": "Deneme Kulübü | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "Haftalık denemeler, net analizi ve grup değerlendirme."
+        "meta_title": "Deneme Kulübü Bahçelievler — LGS ve YKS Denemeleri",
+        "meta_description": "Bahçelievler deneme kulübü: haftalık LGS, TYT ve AYT denemeleri, konu bazlı net analizi, grup değerlendirme ve gelişim takibi."
       },
       "ozel-ders": {
         "title": "Özel Ders",
@@ -385,20 +385,20 @@
           "Eksik konu analizi",
           "Sürekli takip"
         ],
-        "meta_title": "Özel Ders | Bahçelievler Sevinç Dershanesi",
-        "meta_description": "Birebir özel ders programı. Uzman eğitmenlerle kişiye özel hazırlanmış ders planı."
+        "meta_title": "Özel Ders Bahçelievler — Birebir LGS ve YKS",
+        "meta_description": "Bahçelievler özel ders: uzman öğretmenlerle birebir LGS ve YKS dersleri, eksik konu analizi, kişiye özel program ve sürekli takip."
       }
     }
   },
   "References": {
-    "meta_title": "Başarılarımız | Bahçelievler Sevinç Dershanesi",
-    "meta_description": "YKS'de hedef üniversitelerine ulaşan öğrencilerimizin başarı hikayeleri.",
+    "meta_title": "Başarılarımız — YKS ve LGS Dereceleri",
+    "meta_description": "Bahçelievler Sevinç Dershanesi öğrencilerinin YKS ve LGS başarıları: Türkiye dereceleri, tıp, hukuk ve mühendislik yerleştirmeleri.",
     "title": "Başarı Hikayeleri",
     "subtitle": "Öğrencilerimizin gerçek başarıları ilham veriyor."
   },
   "About": {
-    "meta_title": "Hakkımızda | Bahçelievler Sevinç Dershanesi",
-    "meta_description": "Köklü eğitim kurumu. Deneyimli öğretmenler, bireysel takip ve kanıtlanmış başarı.",
+    "meta_title": "Hakkımızda — Bahçelievler’in Köklü Kurs Merkezi",
+    "meta_description": "Bahçelievler Sevinç Vip Özel Öğretim Kursu (ABD Eğitim Kurumları): LGS ve YKS hazırlıkta deneyimli kadro, bireysel takip ve psikolog destekli rehberlik.",
     "title": "Hakkımızda",
     "hero_slogan": "Bahçelievler'in köklü eğitim yuvası.",
     "subtitle": "Bahçelievler'de Eğitim",
@@ -417,8 +417,8 @@
     }
   },
   "Contact": {
-    "meta_title": "İletişim | Bahçelievler Sevinç Dershanesi",
-    "meta_description": "Ücretsiz ön görüşme için bize ulaşın. 0(212) 505 40 01 — bahcelievlersevinckurs@gmail.com",
+    "meta_title": "İletişim — Adres, Telefon ve Yol Tarifi",
+    "meta_description": "Bahçelievler Sevinç Dershanesi: Bağcılar Caddesi No:11, Bahçelievler/İstanbul. ☎ 0(212) 505 40 01 · info@abdegitimkurumlari.com. Ücretsiz ön görüşme için ulaşın.",
     "title": "İletişim",
     "subtitle": "Sormak istedikleriniz için bize ulaşın. Hemen dönüş yapalım.",
     "form": {
@@ -440,7 +440,10 @@
       "address": "Adres",
       "phone": "Telefon",
       "email": "E-posta"
-    }
+    },
+    "consent": "KVKK Aydınlatma Metni’ni okudum; iletişim talebim için kişisel verilerimin işlenmesini kabul ediyorum.",
+    "consent_link": "KVKK Aydınlatma Metni",
+    "error": "Mesaj gönderilemedi. Lütfen tekrar deneyin ya da 0(212) 505 40 01’i arayın."
   },
   "WhyUs": {
     "title": "Neden Bahçelievler Sevinç Dershanesi?",
@@ -477,10 +480,16 @@
     "social": "Sosyal Medya",
     "contact": "İletişim",
     "pages": "Sayfalar",
-    "brand_tagline": "Bahçelievler'den Türkiye'nin en iyi üniversitelerine.",
+    "brand_tagline": "Bahçelievler’de LGS ve YKS hazırlığında deneyimli kadro, bireysel takip ve psikolog destekli rehberlik.",
     "rights_suffix": "Tüm hakları saklıdır.",
-    "tagline": "Bahçelievler, İstanbul · Sevinç Dershanesi",
-    "contact_info": "İletişim Bilgileri"
+    "tagline": "Bahçelievler, İstanbul · Bir ABD Eğitim Kurumları kurumudur",
+    "contact_info": "İletişim Bilgileri",
+    "legal": "Yasal Bilgiler",
+    "legal_name": "Yasal Unvan",
+    "privacy": "Gizlilik Politikası",
+    "kvkk": "KVKK Aydınlatma Metni",
+    "cookies": "Çerez Politikası",
+    "abd": "ABD Eğitim Kurumları’ndaki sayfamız"
   },
   "Works": {
     "section_label": "Başarı Hikayeleri",
@@ -622,8 +631,8 @@
     ]
   },
   "Blog": {
-    "meta_title": "Eğitim Blogu | Bahçelievler Sevinç Dershanesi",
-    "meta_description": "LGS, YKS ve eğitim hayatı hakkında faydalı yazılar.",
+    "meta_title": "Blog — Bahçelievler YKS ve LGS Hazırlık Rehberleri",
+    "meta_description": "Bahçelievler’de YKS ve LGS hazırlığı, dershane seçimi, VIP program ve özel ders hakkında rehber yazılar. Bahçelievler Sevinç Dershanesi blogu.",
     "title_prefix": "Eğitim",
     "title_highlight": "Blogu",
     "subtitle": "LGS, YKS ve eğitim hayatı hakkında faydalı yazılar.",
@@ -636,5 +645,9 @@
       "tips": "Çalışma Tüyoları",
       "motivation": "Motivasyon"
     }
+  },
+  "Rehberlik": {
+    "meta_title": "Rehberlik ve Psikolojik Danışmanlık — Bahçelievler",
+    "meta_description": "Bahçelievler Sevinç Dershanesi rehberlik hizmetleri: psikolojik testler, yapay zeka destekli deneme analizi, haftalık randevulu görüşme, veli bilgilendirme ve seminerler."
   }
 }

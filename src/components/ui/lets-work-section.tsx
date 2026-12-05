@@ -5,6 +5,8 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
+import { Link } from '@/navigation';
+import { SITE, LEGAL_PAGES } from '@/config/site';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -13,36 +15,42 @@ export default function LetsWorkSection() {
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
+  const [consent, setConsent] = useState(false);
+  const [error, setError] = useState(false);
 
   const set = (k: keyof typeof form, v: string) => setForm(p => ({ ...p, [k]: v }));
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.email || !consent) return;
     setLoading(true);
+    setError(false);
     try {
-      await fetch('/api/contact', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'contact', ...form }),
       });
+      if (!res.ok) throw new Error('request failed');
       setSent(true);
     } catch (err) {
       console.error(err);
+      setError(true);
     } finally {
       setLoading(false);
     }
   };
 
-  const inputCls = "w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all";
+  const inputCls = "w-full bg-black/5 dark:bg-white/5 border border-black/10 dark:border-white/10 hover:border-[#E35205]/40 focus:border-[#E35205] rounded-xl px-4 py-3 text-base sm:text-sm text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-white/25 outline-none transition-all";
 
   return (
-    <section className="py-32 relative overflow-hidden bg-transparent">
+    <section className="py-20 md:py-32 relative overflow-hidden bg-transparent">
       {/* Okul arka plan görseli */}
       <div className="absolute inset-0 z-0">
         <Image
           src="/okul2/unnamed-7.jpg"
-          alt="Bahçelievler Sevinç Dershanesi"
+          alt=""
+          sizes="100vw"
           fill
           className="object-cover opacity-[0.12] mix-blend-luminosity"
           priority={false}
@@ -107,13 +115,13 @@ export default function LetsWorkSection() {
             </button>
 
             <a
-              href="mailto:bahcelievlersevinckurs@gmail.com"
+              href={`mailto:${SITE.email}`}
               className="flex items-center gap-3 text-foreground/60 hover:text-slate-900 dark:hover:text-white transition-colors group min-w-0"
             >
               <div className="w-12 h-12 rounded-full border border-black/10 dark:border-white/10 flex items-center justify-center group-hover:border-primary/50 group-hover:bg-primary/5 transition-all shrink-0">
                 <Mail className="w-5 h-5" />
               </div>
-              <span className="font-light text-sm sm:text-base truncate">bahcelievlersevinckurs@gmail.com</span>
+              <span className="font-light text-sm sm:text-base break-all">{SITE.email}</span>
             </a>
           </motion.div>
 
@@ -127,7 +135,7 @@ export default function LetsWorkSection() {
                 transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
                 className="w-full max-w-xl overflow-hidden"
               >
-                <div className="bg-white dark:bg-[#0a0514] border border-[#E35205]/20 rounded-3xl p-8 shadow-[0_0_60px_rgba(227,82,5,0.15)] text-left">
+                <div className="bg-white dark:bg-[#0a0514] border border-[#E35205]/20 rounded-3xl p-5 sm:p-8 shadow-[0_0_60px_rgba(227,82,5,0.15)] text-left">
                   {sent ? (
                     <div className="flex flex-col items-center py-8 gap-4 text-center">
                       <div className="w-16 h-16 rounded-full bg-[#E35205]/20 border border-[#E35205]/30 flex items-center justify-center">
@@ -139,11 +147,25 @@ export default function LetsWorkSection() {
                   ) : (
                     <form onSubmit={handleSubmit} className="space-y-4">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <input required className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
-                        <input required type="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
+                        <input required aria-label={ct('form.name')} autoComplete="name" className={inputCls} placeholder={ct('form.name_placeholder')} value={form.name} onChange={e => set('name', e.target.value)} />
+                        <input required type="email" aria-label={ct('form.email')} autoComplete="email" className={inputCls} placeholder={ct('form.email_placeholder')} value={form.email} onChange={e => set('email', e.target.value)} />
                       </div>
-                      <input type="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
-                      <textarea rows={4} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <input type="tel" aria-label={ct('form.phone')} autoComplete="tel" inputMode="tel" className={inputCls} placeholder={ct('form.phone_placeholder')} value={form.phone} onChange={e => set('phone', e.target.value)} />
+                      <textarea rows={4} aria-label={ct('form.message')} className={`${inputCls} resize-none`} placeholder={ct('form.message_placeholder')} value={form.message} onChange={e => set('message', e.target.value)} />
+                      <label className="flex items-start gap-3 text-xs text-slate-500 dark:text-white/50 leading-relaxed cursor-pointer">
+                        <input
+                          type="checkbox"
+                          required
+                          checked={consent}
+                          onChange={(e) => setConsent(e.target.checked)}
+                          className="mt-0.5 h-4 w-4 shrink-0 accent-[#E35205]"
+                        />
+                        <span>
+                          <Link href={LEGAL_PAGES.kvkk} target="_blank" className="underline text-[#E35205]">{ct('consent_link')}</Link>
+                          {ct('consent').replace(ct('consent_link'), '')}
+                        </span>
+                      </label>
+                      {error && <p className="text-sm text-red-500">{ct('error')}</p>}
                       <button
                         type="submit"
                         disabled={loading}

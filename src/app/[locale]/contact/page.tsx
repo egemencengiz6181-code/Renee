@@ -6,12 +6,15 @@ import { MapPin, Phone, Mail, Send } from 'lucide-react';
 import Image from 'next/image';
 import dynamic from 'next/dynamic';
 import { useState } from 'react';
+import { Link } from '@/navigation';
+import { SITE, LEGAL_PAGES } from '@/config/site';
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
 
 export default function ContactPage() {
   const t = useTranslations('Contact');
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', message: '' });
+  const [consent, setConsent] = useState(false);
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState(false);
@@ -20,7 +23,7 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email) return;
+    if (!form.name || !form.email || !consent) return;
     setLoading(true);
     setError(false);
     try {
@@ -31,7 +34,7 @@ export default function ContactPage() {
       });
       if (!res.ok) throw new Error('request failed');
       setSent(true);
-      setForm({ name: '', email: '', subject: '', message: '' });
+      setForm({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (err) {
       console.error(err);
       setError(true);
@@ -41,7 +44,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen pt-40 pb-24 relative overflow-hidden bg-transparent z-10">
+    <div className="min-h-screen pt-32 md:pt-40 pb-24 relative overflow-hidden bg-transparent z-10">
       {/* Soluk Arka Plan Mührü (Özel İletişim Sayfası İçin Yüksek Opasite) */}
       <div className="fixed top-[15%] right-[-250px] w-[900px] h-[900px] opacity-[0.12] rotate-12 pointer-events-none z-0">
         <Image 
@@ -57,11 +60,11 @@ export default function ContactPage() {
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-accent/5  rounded-full pointer-events-none -z-10" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
-        <div className="text-center mb-24">
+        <div className="text-center mb-14 md:mb-24">
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-b from-slate-900 to-slate-900/40 dark:from-white dark:to-white/40 bg-clip-text text-transparent leading-tight"
+            className="text-4xl sm:text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-b from-slate-900 to-slate-900/40 dark:from-white dark:to-white/40 bg-clip-text text-transparent leading-tight"
           >
             {t('title')}
           </motion.h1>
@@ -75,7 +78,7 @@ export default function ContactPage() {
           </motion.p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-20 items-start mb-32">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start mb-20 md:mb-32">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
@@ -88,8 +91,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.address')}</h3>
-                  <p className="text-foreground/40 font-light leading-relaxed">
-                    Haznedar, Bahçelievler Mahallesi, Bağcılar Caddesi No:11, Bahçelievler/İstanbul
+                  <p className="text-foreground/60 font-light leading-relaxed">
+                    {SITE.address.full}
                   </p>
                 </div>
               </div>
@@ -101,8 +104,11 @@ export default function ContactPage() {
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.phone')}</h3>
                   <div className="space-y-2">
-                    <a href="tel:+902125054001" className="block text-foreground/40 font-light hover:text-primary-light transition-colors">
-                      0(212) 505 40 01
+                    <a href={SITE.phoneHref} className="block text-foreground/60 font-light hover:text-primary-light transition-colors">
+                      {SITE.phone}
+                    </a>
+                    <a href={SITE.whatsappHref} target="_blank" rel="noopener noreferrer" className="block text-foreground/60 font-light hover:text-primary-light transition-colors">
+                      WhatsApp: {SITE.whatsapp}
                     </a>
                   </div>
                 </div>
@@ -114,8 +120,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <h3 className="text-lg font-semibold mb-2">{t('info.email')}</h3>
-                  <a href="mailto:bahcelievlersevinckurs@gmail.com" className="text-foreground/40 font-light leading-relaxed hover:text-primary-light transition-colors block">
-                    bahcelievlersevinckurs@gmail.com
+                  <a href={`mailto:${SITE.email}`} className="text-foreground/60 font-light leading-relaxed hover:text-primary-light transition-colors block break-all">
+                    {SITE.email}
                   </a>
                 </div>
               </div>
@@ -126,49 +132,81 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.2 }}
-            className="p-10 rounded-[40px] bg-slate-100 dark:bg-accent-muted border border-black/10 dark:border-white/10  relative"
+            className="p-6 sm:p-10 rounded-[32px] sm:rounded-[40px] bg-slate-100 dark:bg-accent-muted border border-black/10 dark:border-white/10  relative"
           >
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground/40 ml-1">{t('form.name')}</label>
+                  <label htmlFor="c-name" className="text-sm font-medium text-foreground/60 ml-1">{t('form.name')}</label>
                   <input
+                    id="c-name"
+                    autoComplete="name"
                     type="text"
                     required
                     value={form.name}
                     onChange={(e) => set('name', e.target.value)}
-                    className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-sm"
+                    className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-base sm:text-sm"
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-foreground/40 ml-1">{t('form.email')}</label>
+                  <label htmlFor="c-email" className="text-sm font-medium text-foreground/60 ml-1">{t('form.email')}</label>
                   <input
+                    id="c-email"
+                    autoComplete="email"
                     type="email"
                     required
                     value={form.email}
                     onChange={(e) => set('email', e.target.value)}
-                    className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-sm"
+                    className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-base sm:text-sm"
                   />
                 </div>
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground/40 ml-1">{t('form.subject')}</label>
+                <label htmlFor="c-phone" className="text-sm font-medium text-foreground/60 ml-1">{t('form.phone')}</label>
                 <input
-                  type="text"
-                  value={form.subject}
-                  onChange={(e) => set('subject', e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-sm"
+                  id="c-phone"
+                  type="tel"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  placeholder={t('form.phone_placeholder')}
+                  value={form.phone}
+                  onChange={(e) => set('phone', e.target.value)}
+                  className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-base sm:text-sm"
                 />
               </div>
               <div className="space-y-2">
-                <label className="text-sm font-medium text-foreground/40 ml-1">{t('form.message')}</label>
+                <label htmlFor="c-subject" className="text-sm font-medium text-foreground/60 ml-1">{t('form.subject')}</label>
+                <input
+                  id="c-subject"
+                  type="text"
+                  value={form.subject}
+                  onChange={(e) => set('subject', e.target.value)}
+                  className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-base sm:text-sm"
+                />
+              </div>
+              <div className="space-y-2">
+                <label htmlFor="c-message" className="text-sm font-medium text-foreground/60 ml-1">{t('form.message')}</label>
                 <textarea
+                  id="c-message"
                   rows={4}
                   value={form.message}
                   onChange={(e) => set('message', e.target.value)}
-                  className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-sm resize-none"
+                  className="w-full px-6 py-4 rounded-2xl bg-background/50 border border-black/10 dark:border-white/10 focus:border-primary-light outline-none transition-colors font-light text-base sm:text-sm resize-none"
                 ></textarea>
               </div>
+              <label className="flex items-start gap-3 text-xs text-foreground/60 leading-relaxed cursor-pointer">
+                <input
+                  type="checkbox"
+                  required
+                  checked={consent}
+                  onChange={(e) => setConsent(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 shrink-0 accent-[#E35205]"
+                />
+                <span>
+                  <Link href={LEGAL_PAGES.kvkk} target="_blank" className="underline text-[#E35205]">{t('consent_link')}</Link>
+                  {t('consent').replace(t('consent_link'), '')}
+                </span>
+              </label>
               <button
                 type="submit"
                 disabled={loading || sent}
@@ -179,7 +217,7 @@ export default function ContactPage() {
               </button>
               {error && (
                 <p className="text-sm text-center text-red-500">
-                  Mesaj gönderilemedi. Lütfen tekrar deneyin ya da telefonla ulaşın.
+                  {t('error')}
                 </p>
               )}
             </form>

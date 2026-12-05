@@ -1,40 +1,39 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { SITE } from '@/config/site';
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.bahcelievlersevinc.com'),
+  metadataBase: new URL(SITE.url),
   title: {
-    default: 'Bahçelievler Sevinç Dershanesi | Bahçelievler İstanbul',
+    default: 'Bahçelievler Dershane | YKS ve LGS Kursu — Bahçelievler Sevinç Dershanesi',
     template: '%s | Bahçelievler Sevinç Dershanesi',
   },
-  description: "Bahçelievler Sevinç Dershanesi — Ortaokul, lise ve YKS hazırlık ders programları. Deneyimli öğretmenler ve kişisel takip ile hedef okuluna giden yol.",
-  keywords: ['dershane', 'bahçelievler', 'istanbul', 'YKS', 'LGS', 'ders programı', 'üniversite hazırlık', 'sevinç dershanesi', 'bahçelievler dershane'],
-  authors: [{ name: 'Bahçelievler Sevinç Dershanesi', url: 'https://www.bahcelievlersevinc.com' }],
-  creator: 'Bahçelievler Sevinç Dershanesi',
-  publisher: 'Bahçelievler Sevinç Dershanesi',
+  description:
+    'Bahçelievler Sevinç Dershanesi — Bahçelievler’de YKS ve LGS hazırlık kursu. 6-12. sınıf ve mezun programları, VIP sınıflar, deneme kulübü, özel ders ve rehberlik.',
+  applicationName: SITE.name,
+  authors: [{ name: SITE.name, url: SITE.url }],
+  creator: SITE.name,
+  publisher: SITE.legalName,
+  formatDetection: { telephone: true, email: true, address: true },
   robots: {
     index: true,
     follow: true,
     googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   icons: {
-    icon: '/logos/Sevinc-Kurs-Logo.png',
-    apple: '/logos/Sevinc-Kurs-Logo.png',
-  },
-  openGraph: {
-    type: 'website',
-    siteName: 'Bahçelievler Sevinç Dershanesi',
-    locale: 'tr_TR',
-    images: [{ url: '/logos/Sevinc-Kurs-Logo.png', width: 512, height: 512, alt: 'Bahçelievler Sevinç Dershanesi' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    site: '@sevincdershanesi',
-    creator: '@sevincdershanesi',
-  },
-  verification: {
-    google: '',
+    icon: SITE.logo,
+    apple: SITE.logo,
   },
   category: 'education',
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f4f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#05010d' },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
