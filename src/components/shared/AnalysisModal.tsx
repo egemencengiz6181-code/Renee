@@ -8,6 +8,7 @@ import { X, ArrowRight, ArrowLeft, CheckCircle2, Building2, Lightbulb, Send, Loa
 import { GradientButton } from "@/components/ui/gradient-button";
 import { Link } from "@/navigation";
 import { LEGAL_PAGES, SITE } from "@/config/site";
+import { trackLead } from "@/lib/tracking";
 
 // ── Types ────────────────────────────────────────────────────────────────────
 type Path = "existing" | "new" | null;
@@ -161,6 +162,7 @@ export default function AnalysisModal() {
         body: JSON.stringify({ type: "analysis", ...form }),
       });
       if (!res.ok) throw new Error("request failed");
+      await trackLead({ phone: form.phone, email: form.email });
       setSuccess(true);
       setStep(totalSteps);
     } catch (e) {

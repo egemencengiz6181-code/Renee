@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { CheckCircle2, Loader2, ArrowRight } from "lucide-react";
 import { Link } from "@/navigation";
 import { SITE, LEGAL_PAGES } from "@/config/site";
+import { trackLead } from "@/lib/tracking";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 20 },
@@ -63,6 +64,7 @@ Not: ${formData.note || "-"}
       });
 
       if (!res.ok) throw new Error("request failed");
+      await trackLead({ phone: formData.phone, email: formData.email });
       setSuccess(true);
     } catch (err) {
       console.error("Form gönderimi başarısız:", err);

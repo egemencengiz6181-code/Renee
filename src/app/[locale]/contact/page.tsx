@@ -8,6 +8,7 @@ import dynamic from 'next/dynamic';
 import { useState } from 'react';
 import { Link } from '@/navigation';
 import { SITE, LEGAL_PAGES } from '@/config/site';
+import { trackLead } from '@/lib/tracking';
 const LocationMap = dynamic(() => import('@/components/shared/LocationMap'), { ssr: false, loading: () => <div className="h-[450px] bg-background" /> });
 const LetsWorkSection = dynamic(() => import('@/components/ui/lets-work-section'), { ssr: false, loading: () => <div className="h-64" /> });
 
@@ -33,6 +34,7 @@ export default function ContactPage() {
         body: JSON.stringify({ type: 'contact', ...form }),
       });
       if (!res.ok) throw new Error('request failed');
+      await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
       setForm({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch (err) {

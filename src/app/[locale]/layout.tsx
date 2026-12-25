@@ -8,6 +8,7 @@ import {locales} from '@/config/locales';
 import { Inter } from 'next/font/google';
 import JsonLd from '@/components/shared/JsonLd';
 import { buildMetadata, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
+import { GTM_ID } from '@/lib/tracking';
 import '../globals.css';
 
 const inter = Inter({
@@ -68,6 +69,15 @@ export default async function LocaleLayout({
   return (
     <html lang={locale} className={inter.variable} suppressHydrationWarning>
       <head>
+        {/* Google Tag Manager */}
+        <script async src={`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`} />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+          }}
+        />
         <JsonLd data={organizationJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
       </head>

@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { MessageCircle, Mail, Send, Loader2, CheckCircle2, ChevronDown } from 'lucide-react';
 import { Link } from '@/navigation';
 import { SITE, LEGAL_PAGES } from '@/config/site';
+import { trackLead } from '@/lib/tracking';
 
 export default function LetsWorkSection() {
   const t = useTranslations('LetsWork');
@@ -32,6 +33,7 @@ export default function LetsWorkSection() {
         body: JSON.stringify({ type: 'contact', ...form }),
       });
       if (!res.ok) throw new Error('request failed');
+      await trackLead({ phone: form.phone, email: form.email });
       setSent(true);
     } catch (err) {
       console.error(err);
